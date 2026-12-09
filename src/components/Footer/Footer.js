@@ -52,7 +52,7 @@ const Footer = () => {
           <SocialIcons href="https://github.com/WernerOvalle" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
             <AiFillGithub size="3rem" />
           </SocialIcons>
-          <SocialIcons href="https://www.youtube.com/@OvalleWerner" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <SocialIcons href="https://www.youtube.com/@CodigoSolidoDev" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
             <AiFillYoutube size="3rem" />
           </SocialIcons>
           <SocialIcons href="https://www.udemy.com/user/werner-ovalle/" target="_blank" rel="noopener noreferrer" aria-label="Udemy">

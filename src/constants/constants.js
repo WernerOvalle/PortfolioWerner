@@ -7,7 +7,8 @@ export const yearsOfExperience = (now = new Date()) =>
 
 export const certificateCategories = [
   {
-    category: "🎓 Education & Research",
+    category: "Education & Research",
+    filterLabel: "Education",
     color: "#d4af37",
     items: [
       {
@@ -47,7 +48,8 @@ export const certificateCategories = [
     ],
   },
   {
-    category: "🤖 AI & Automation",
+    category: "AI & Automation",
+    filterLabel: "AI",
     color: "#a855f7",
     items: [
       {
@@ -67,7 +69,8 @@ export const certificateCategories = [
     ],
   },
   {
-    category: "☁️ Cloud & DevOps",
+    category: "Cloud & DevOps",
+    filterLabel: "Cloud",
     color: "#0078d4",
     items: [
       {
@@ -99,7 +102,8 @@ export const certificateCategories = [
     ],
   },
   {
-    category: "🌐 Web Development & Architecture",
+    category: "Web & Architecture",
+    filterLabel: "Web",
     color: "#10b981",
     items: [
       {
@@ -182,6 +186,7 @@ export const projectCategories = [
         visit: "",
         privateNote: "Private — deployed on-premise for each bank",
         badge: "Work",
+        featured: true,
         id: 14,
       },
       {
@@ -192,6 +197,7 @@ export const projectCategories = [
         visitpreview: "",
         visit: "https://credilinksv.com/",
         badge: "Work",
+        featured: true,
         id: 13,
       },
       {
@@ -202,6 +208,7 @@ export const projectCategories = [
         visitpreview: "",
         visit: "https://fha.gob.gt/",
         badge: "Work",
+        featured: true,
         id: 10,
       },
       {

@@ -8,10 +8,16 @@ export const Section = styled.section`
   max-width: 1040px;
   box-sizing: content-box;
   position: relative;
-  overflow: hidden;
-  grid-template-columns: 1fr 1fr;
+  overflow: ${(props) => (props.$grid || props.$row ? "visible" : "hidden")};
+  grid-template-columns: ${(props) => (props.$grid ? "1fr 1fr" : "none")};
 
-
+  /* Hero photo is hidden beside the copy below 1150px, so stack it on top. */
+  @media only screen and (max-width: 1150px) {
+    ${(props) => props.$grid && `
+      display: flex;
+      flex-direction: column;
+    `}
+  }
   
   @media ${(props) => props.theme.breakpoints.md} {
     padding: 24px 48px 0;
@@ -147,11 +153,17 @@ export const ButtonBack = styled.a`
     margin-bottom: 64px;
   }
 
+  @media only screen and (max-width: 1150px) {
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+  }
+
   @media ${(props) => props.theme.breakpoints.sm} {
     width: 100%;
-    height: 32px;
-    font-size: 14px;
-    margin-bottom: 32px;
+    height: 44px;
+    font-size: 15px;
+    margin-bottom: 0;
   }
 `
 
@@ -185,6 +197,6 @@ export const ButtonFront = styled.span`
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    font-size: 14px;
+    font-size: 15px;
   }
 `

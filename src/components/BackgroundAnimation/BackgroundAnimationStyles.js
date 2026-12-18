@@ -2,21 +2,28 @@ import styled from 'styled-components';
 import { motion } from 'framer-motion';
 
 // Right-hand column of the hero: the profile photo with the orbiting lights
-// behind it. Below 1150px there is no room for it next to the text, so it is
-// hidden (it used to be cropped on tablets).
+// behind it. Below 1150px the photo stacks above the copy so it stays visible
+// on tablet and mobile.
 export const HeroVisual = styled.div`
   position: relative;
   height: 100%;
   min-height: 460px;
 
   @media only screen and (max-width: 1150px) {
-    display: none;
+    order: -1;
+    height: auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.4rem 0 0.4rem;
+  }
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    padding: 1.6rem 0 0;
   }
 `;
 
-// The photo is 420px, placed 120px in and 20px down from the column's corner.
-// The orbit is a little larger and centred on the photo, so the lights circle
-// around its edge instead of hiding behind it.
 const PHOTO = 420;
 const PHOTO_LEFT = 120;
 const PHOTO_TOP = 20;
@@ -27,6 +34,30 @@ export const PhotoWrap = styled(motion.div)`
   left: ${PHOTO_LEFT}px;
   top: ${PHOTO_TOP}px;
   z-index: 10;
+  width: ${PHOTO}px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px ${(props) => props.theme.colors.accent},
+    0 0 0 10px ${(props) => props.theme.colors.accentSoft},
+    0 0 42px ${(props) => props.theme.colors.accentGlow},
+    0 24px 50px rgba(0, 0, 0, 0.35);
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+  }
+
+  @media only screen and (max-width: 1150px) {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 220px;
+  }
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    width: 168px;
+  }
 `;
 
 export const Orbit = styled(motion.svg)`
@@ -36,4 +67,8 @@ export const Orbit = styled(motion.svg)`
   width: ${ORBIT}px;
   height: ${ORBIT}px;
   pointer-events: none;
+
+  @media only screen and (max-width: 1150px) {
+    display: none;
+  }
 `;

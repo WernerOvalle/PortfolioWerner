@@ -35,6 +35,7 @@ const Certificates = () => {
         cat.items.map((item) => ({
           ...item,
           category: cat.category,
+          filterLabel: cat.filterLabel || cat.category,
           color: cat.color,
         }))
       ),
@@ -45,7 +46,7 @@ const Certificates = () => {
     () => [
       { label: ALL, color: null, count: allItems.length },
       ...certificateCategories.map((cat) => ({
-        label: cat.category,
+        label: cat.filterLabel || cat.category,
         color: cat.color,
         count: cat.items.length,
       })),
@@ -54,7 +55,7 @@ const Certificates = () => {
   );
 
   const filtered = useMemo(() => {
-    if (active !== ALL) return allItems.filter((item) => item.category === active);
+    if (active !== ALL) return allItems.filter((item) => item.filterLabel === active);
     // strongest credentials first in the unfiltered preview
     return [...allItems].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
   }, [active, allItems]);

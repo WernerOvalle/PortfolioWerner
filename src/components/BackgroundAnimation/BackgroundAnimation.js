@@ -27,7 +27,7 @@ const BackgroundAnimation = () => {
           }
         }}
       >
-        <TiltCard maxTilt={8} glare={false}>
+        <TiltCard maxTilt={8} glare={false} radius="50%">
           <Image
             src="/images/profile.webp"
             alt="Profile picture"
@@ -38,7 +38,9 @@ const BackgroundAnimation = () => {
             fetchPriority="high"
             style={{
               display: "block",
-              borderRadius: "20px"
+              width: "100%",
+              height: "auto",
+              borderRadius: "50%"
             }}
           />
         </TiltCard>

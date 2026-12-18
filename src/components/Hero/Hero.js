@@ -6,7 +6,7 @@ import {
   Section,
 } from "../../styles/GlobalComponents";
 import Button from "../../styles/GlobalComponents/Button";
-import { Availability, HeroText, HeroTitle, LeftSection, TypedContainer, VisuallyHidden } from "./HeroStyles";
+import { Availability, GhostButton, HeroActions, HeroText, HeroTitle, LeftSection, TypedContainer, VisuallyHidden } from "./HeroStyles";
 
 // Same title as the CV. The typing animation is decorative (it alternates two
 // shorter forms of it); the VisuallyHidden copy is the real text that crawlers
@@ -60,9 +60,12 @@ const Hero = () => (
             transition={{ duration: 0.8, delay: 0.9 }}
             whileTap={{ scale: 0.95 }}
           >
-            <Button href="https://drive.google.com/file/d/172yyV0j_3D0WizSe4Md4oPIeEBm6Flux/view?usp=sharing">
-              View Resume
-            </Button>
+            <HeroActions>
+              <Button href="https://drive.google.com/file/d/172yyV0j_3D0WizSe4Md4oPIeEBm6Flux/view?usp=sharing">
+                View Resume
+              </Button>
+              <GhostButton href="#projects">See projects</GhostButton>
+            </HeroActions>
           </motion.div>
         </LeftSection>
       </motion.div>

@@ -101,7 +101,7 @@ const Header = () => {
           {/* Logo */}
           <Logo as={Link} href="/">
             <RiBook2Line size="2.8rem" />
-            <span>Portfolio</span>
+            <span>Werner</span>
           </Logo>
 
           {/* Desktop nav links */}

@@ -2,7 +2,8 @@ import React from 'react';
 import Image from 'next/image';
 import { useTheme } from 'styled-components';
 import TiltCard from '../AnimatedComponents/TiltCard';
-import { HeroVisual, Orbit, PhotoWrap } from './BackgroundAnimationStyles';
+import { BlobClip, BlobRing, HeroVisual, Orbit, PhotoWrap } from './BackgroundAnimationStyles';
+import { BLOB_PATH, BLOB_PATH_UNIT, BLOB_VIEWBOX } from './profileBlob';
 
 const BackgroundAnimation = () => {
   const { colors } = useTheme();
@@ -27,22 +28,32 @@ const BackgroundAnimation = () => {
           }
         }}
       >
-        <TiltCard maxTilt={8} glare={false} radius="50%">
+        <TiltCard maxTilt={8} glare={false} radius="0">
+          <BlobClip aria-hidden="true">
+            <defs>
+              <clipPath id="profile-blob" clipPathUnits="objectBoundingBox">
+                <path d={BLOB_PATH_UNIT} />
+              </clipPath>
+            </defs>
+          </BlobClip>
           <Image
             src="/images/profile.webp"
             alt="Profile picture"
             width={420}
-            height={420}
+            height={394}
             // the hero photo is the largest thing above the fold (LCP): fetch it right away
             loading="eager"
             fetchPriority="high"
             style={{
               display: "block",
               width: "100%",
-              height: "auto",
-              borderRadius: "50%"
+              height: "100%",
+              objectFit: "cover"
             }}
           />
+          <BlobRing aria-hidden="true" viewBox={BLOB_VIEWBOX} preserveAspectRatio="none">
+            <path d={BLOB_PATH} />
+          </BlobRing>
         </TiltCard>
       </PhotoWrap>
       <Orbit

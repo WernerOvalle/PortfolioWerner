@@ -2,8 +2,7 @@ import React from 'react';
 import Image from 'next/image';
 import { useTheme } from 'styled-components';
 import TiltCard from '../AnimatedComponents/TiltCard';
-import { BlobClip, BlobRing, HeroVisual, Orbit, PhotoWrap } from './BackgroundAnimationStyles';
-import { BLOB_PATH, BLOB_PATH_UNIT, BLOB_VIEWBOX } from './profileBlob';
+import { HeroVisual, Orbit, PhotoWrap } from './BackgroundAnimationStyles';
 
 const BackgroundAnimation = () => {
   const { colors } = useTheme();
@@ -28,14 +27,7 @@ const BackgroundAnimation = () => {
           }
         }}
       >
-        <TiltCard maxTilt={8} glare={false} radius="0">
-          <BlobClip aria-hidden="true">
-            <defs>
-              <clipPath id="profile-blob" clipPathUnits="objectBoundingBox">
-                <path d={BLOB_PATH_UNIT} />
-              </clipPath>
-            </defs>
-          </BlobClip>
+        <TiltCard maxTilt={8} glare={false}>
           <Image
             src="/images/profile.webp"
             alt="Profile picture"
@@ -47,13 +39,10 @@ const BackgroundAnimation = () => {
             style={{
               display: "block",
               width: "100%",
-              height: "100%",
-              objectFit: "cover"
+              height: "auto",
+              borderRadius: "20px"
             }}
           />
-          <BlobRing aria-hidden="true" viewBox={BLOB_VIEWBOX} preserveAspectRatio="none">
-            <path d={BLOB_PATH} />
-          </BlobRing>
         </TiltCard>
       </PhotoWrap>
       <Orbit

@@ -3,18 +3,17 @@ import { SectionText, SectionTitle } from '../../styles/GlobalComponents'
 
 export const LeftSection = styled.div`
   width: 100%;
-  @media ${(props) => props.theme.breakpoints.sm} {
-    width: 80%;
+
+  @media only screen and (max-width: 1150px) {
     display: flex;
     flex-direction: column;
-
+    align-items: center;
+    text-align: center;
     margin: 0 auto;
   }
-  @media ${(props) => props.theme.breakpoints.md} {
+
+  @media ${(props) => props.theme.breakpoints.sm} {
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    margin: 0 auto;
   }
 `;
 
@@ -23,6 +22,7 @@ export const TypedContainer = styled.span`
   /* slightly smaller than the name so the longest role ("Full-Stack
      Engineer") stays clear of the profile photo on desktop */
   font-size: 0.9em;
+  max-width: 100%;
   background: ${props => props.theme.colors.accentTextGradient};
   background-size: 200% 200%;
   -webkit-background-clip: text;
@@ -46,6 +46,14 @@ export const TypedContainer = styled.span`
     visibility: hidden;
     font-weight: 800;
     white-space: nowrap;
+  }
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    font-size: 0.78em;
+
+    &::before {
+      white-space: normal;
+    }
   }
   
   .typed-cursor {
@@ -73,6 +81,11 @@ export const HeroText = styled(SectionText)`
 
   @media ${(props) => props.theme.breakpoints.lg} {
     max-width: 800px;
+  }
+
+  @media only screen and (max-width: 1150px) {
+    margin-left: auto;
+    margin-right: auto;
   }
 `;
 
@@ -111,12 +124,16 @@ export const Availability = styled.span`
     &::before { animation: none; }
   }
 
+  @media only screen and (max-width: 1150px) {
+    margin-top: 2.4rem;
+  }
+
   @media ${(props) => props.theme.breakpoints.md} {
-    margin-top: 3.2rem;
+    margin-top: 2rem;
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    margin-top: 2rem;
+    margin-top: 1.6rem;
     font-size: 1.2rem;
   }
 `;
@@ -128,6 +145,74 @@ export const HeroTitle = styled(SectionTitle)`
     padding-top: 2rem;
     /* rendered as the page's <h1>: drop normalize's default h1 margin */
     margin-top: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  @media only screen and (max-width: 1150px) {
+    margin-left: auto;
+    margin-right: auto;
+  }
+`;
+
+export const HeroActions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 7.2rem;
+
+  a {
+    margin-bottom: 0;
+  }
+
+  @media only screen and (max-width: 1150px) {
+    justify-content: center;
+  }
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    margin-bottom: 4.8rem;
+  }
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    width: 100%;
+    flex-direction: column;
+    margin-bottom: 3.2rem;
+  }
+`;
+
+export const GhostButton = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  height: 64px;
+  padding: 0 2.4rem;
+  border-radius: 50px;
+  font-size: 2rem;
+  font-weight: 600;
+  color: ${(props) => props.theme.colors.primary1};
+  border: 1px solid ${(props) => props.theme.colors.chipBorder};
+  background: ${(props) => props.theme.colors.chipBg};
+  backdrop-filter: blur(8px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+
+  &:hover {
+    border-color: ${(props) => props.theme.colors.accent};
+    box-shadow: 0 0 24px ${(props) => props.theme.colors.accentGlow};
+    transform: translateY(-2px);
+  }
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    min-width: 150px;
+    height: 48px;
+    font-size: 1.6rem;
+  }
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    width: 100%;
+    height: 44px;
+    font-size: 1.5rem;
   }
 `;
 

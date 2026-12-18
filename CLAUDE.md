@@ -73,11 +73,11 @@ All portfolio content lives in `src/constants/constants.js`: projects, certifica
 Two grouped arrays drive the page:
 
 - `projectCategories` — two groups: `Client Work` (keeps the `badge` field, `Work` vs `Freelance`) and `Side Projects` (no badge, except `Prototype` for demos built as proposals).
-- `certificateCategories` — four groups: `🎓 Education & Research` (degrees + theses), `🤖 AI & Automation`, `☁️ Cloud & DevOps`, `🌐 Web Development`. The `Certificates` component flattens these into a single filterable grid, so the category name and `color` become a filter chip and the tag shown on each card.
+- `certificateCategories` — four groups: `Education & Research` (degrees + theses), `AI & Automation`, `Cloud & DevOps`, `Web & Architecture`. Filter chips use the shorter `filterLabel` (`Education`, `AI`, `Cloud`, `Web`). The `Certificates` component flattens these into a single filterable grid, so the category name and `color` become the tag shown on each card.
 
 The certificates grid shows `PREVIEW_COUNT` (6) cards and a `Show all (N)` toggle. In the unfiltered `All` view, items marked `featured: true` are sorted first — that flag controls which six a recruiter sees before expanding.
 
-There is no separate Research/Theses section: the two theses are entries inside `🎓 Education & Research`.
+There is no separate Research/Theses section: the two theses are entries inside `Education & Research`.
 
 ### Global Styles
 

@@ -38,7 +38,7 @@ const Home = ({ years }) => {
       </Head>
       <Section $grid>
         <Hero />
-        <BgAnimation /> 
+        <BgAnimation />
       </Section>
     
       <Timeline initialYears={years} />

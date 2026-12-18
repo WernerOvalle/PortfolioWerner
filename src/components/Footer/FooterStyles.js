@@ -3,13 +3,13 @@ import styled from "styled-components"
 export const FooterWrapper = styled.section`
 	width: calc(100vw - 96px);
   max-width: 1040px;
-  padding: 2rem 48px 40px;
+  padding: 1.2rem 48px 40px;
   margin: 1rem auto;
   box-sizing: content-box;
 
 
   @media ${props => props.theme.breakpoints.sm} {
-    padding: 0 16px 48px;
+    padding: 2.4rem 16px 48px;
     width: calc(100vw - 32px);
   }
 `
@@ -114,12 +114,37 @@ export const SocialContainer = styled.div`
 `
 
 
+export const ContactEyebrow = styled.span`
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: ${props => props.theme.colors.accent};
+`
+
+export const ContactTitle = styled.h2`
+  margin: 0 0 1.6rem;
+  font-size: 4.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  background: ${props => props.theme.colors.titleGradient};
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  @media ${props => props.theme.breakpoints.sm} {
+    font-size: 3.2rem;
+  }
+`
+
 export const LinkList = styled.ul`
 	border-top: 1px solid ${props => props.theme.colors.borderSubtle};
   display: grid;
 	grid-template-columns: repeat(2, minmax(0, 300px));
 	gap: 40px;
-  padding: 40px 0 28px;
+  padding: 28px 0 28px;
 
 	@media ${props => props.theme.breakpoints.lg} {
 		padding: 32px 0 16px;

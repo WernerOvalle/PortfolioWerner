@@ -1,12 +1,10 @@
 import React from "react";
 import { AiFillGithub, AiFillLinkedin } from "react-icons/ai";
 import { HiMail } from "react-icons/hi";
-import { SiNetlify } from "react-icons/si";
 import { SocialIcons } from "../Header/HeaderStyles";
 import {
   CompanyContainer,
   CopyrightBar,
-  CopyrightDivider,
   CopyrightText,
   FooterWrapper,
   LinkColumn,
@@ -16,12 +14,15 @@ import {
   Slogan,
   SocialContainer,
   SocialIconsContainer,
-  TechBadge,
+  ContactEyebrow,
+  ContactTitle,
 } from "./FooterStyles";
 
 const Footer = () => {
   return (
     <FooterWrapper id="contact">
+      <ContactEyebrow>05 — Contact</ContactEyebrow>
+      <ContactTitle>Contact</ContactTitle>
       <LinkList>
         <LinkColumn>
           <LinkTitle>
@@ -52,14 +53,13 @@ const Footer = () => {
           <SocialIcons href="https://github.com/WernerOvalle" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
             <AiFillGithub size="3rem" />
           </SocialIcons>
+          <SocialIcons href="https://www.linkedin.com/in/werner-ovalle/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <AiFillLinkedin size="3rem" />
+          </SocialIcons>
         </SocialContainer>
       </SocialIconsContainer>
       <CopyrightBar>
         <CopyrightText>© {new Date().getFullYear()} Werner Ovalle</CopyrightText>
-        <CopyrightDivider>—</CopyrightDivider>
-        <TechBadge>Built with Next.js</TechBadge>
-        <CopyrightDivider>•</CopyrightDivider>
-        <TechBadge $netlify><SiNetlify /> Deployed on Netlify</TechBadge>
       </CopyrightBar>
     </FooterWrapper>
   );

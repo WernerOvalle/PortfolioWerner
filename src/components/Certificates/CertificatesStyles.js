@@ -3,32 +3,29 @@ import styled from 'styled-components';
 export const Img = styled.img`
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   display: block;
   backface-visibility: hidden;
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
 `
 
 export const ImgWrapper = styled.div`
   position: relative;
   width: 100%;
-  height: 210px;
+  height: 260px;
   overflow: hidden;
   flex-shrink: 0;
+  padding: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: ${props => props.theme.colors.chipBg};
   /* own compositor layer: kills the 1px seam that flickers between image and
      text while the card lifts on fractional-DPI screens */
   transform: translateZ(0);
   backface-visibility: hidden;
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    background: ${props => props.theme.colors.cardFade};
-    pointer-events: none;
-  }
 `
 
 export const GridContainer = styled.section`
@@ -207,6 +204,11 @@ export const FilterBar = styled.div`
   gap: 0.8rem;
   padding: 3rem 3rem 0;
 
+  @media ${props => props.theme.breakpoints.md} {
+    justify-content: center;
+    padding: 2.4rem 2rem 0;
+  }
+
   @media ${props => props.theme.breakpoints.sm} {
     padding: 2rem 1.2rem 0;
     gap: 0.6rem;
@@ -224,6 +226,7 @@ export const FilterChip = styled.button`
   cursor: pointer;
   border-radius: 999px;
   padding: 0.9rem 1.6rem;
+  white-space: nowrap;
   color: ${props => props.$active
     ? props.theme.colors.primary1
     : props.theme.colors.textSubtle};

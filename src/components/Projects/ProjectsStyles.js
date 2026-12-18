@@ -3,7 +3,9 @@ import styled from 'styled-components';
 export const Img = styled.img`
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: ${(props) => (props.$lead ? "contain" : "cover")};
+  object-position: ${(props) => (props.$lead ? "left center" : "center")};
+  background: ${(props) => (props.$lead ? props.theme.colors.cardBg : "transparent")};
   display: block;
   backface-visibility: hidden;
   transition: filter 0.5s ease;
@@ -12,13 +14,25 @@ export const Img = styled.img`
 export const ImgWrapper = styled.div`
   position: relative;
   width: 100%;
-  height: 210px;
+  height: ${(props) => (props.$compact ? "168px" : props.$lead ? "100%" : "240px")};
+  min-height: ${(props) => (props.$lead ? "340px" : "auto")};
   overflow: hidden;
   flex-shrink: 0;
+  ${(props) =>
+    props.$lead &&
+    `
+    width: 52%;
+  `}
   /* own compositor layer: kills the 1px seam that flickers between image and
      text while the card lifts on fractional-DPI screens */
   transform: translateZ(0);
   backface-visibility: hidden;
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    width: 100%;
+    height: ${(props) => (props.$compact ? "168px" : "220px")};
+    min-height: 0;
+  }
 
   /* fades the screenshot into the card surface instead of a hard cut */
   &::after {
@@ -28,19 +42,46 @@ export const ImgWrapper = styled.div`
     left: 0;
     right: 0;
     bottom: -1px;
-    background: ${props => props.theme.colors.cardFade};
+    background: ${(props) =>
+      props.$lead
+        ? "none"
+        : props.theme.colors.cardFade};
     pointer-events: none;
+  }
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    &::after {
+      background: ${(props) => props.theme.colors.cardFade};
+    }
   }
 `
 
 export const GridContainer = styled.section`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: ${(props) =>
+    props.$compact
+      ? "repeat(3, minmax(0, 1fr))"
+      : props.$featured
+        ? "repeat(2, minmax(0, 1fr))"
+        : "repeat(auto-fill, minmax(320px, 1fr))"};
   padding: 2rem 3rem 1rem;
   justify-items: stretch;
   align-items: stretch;
-  column-gap: 2.5rem;
-  row-gap: 3rem;
+  column-gap: ${(props) => (props.$compact ? "1.6rem" : "2.5rem")};
+  row-gap: ${(props) => (props.$compact ? "1.8rem" : "2.4rem")};
+
+  ${(props) =>
+    props.$featured &&
+    `
+    > *:first-child {
+      grid-column: 1 / -1;
+    }
+  `}
+
+  @media ${(props) => props.theme.breakpoints.lg} {
+    grid-template-columns: ${(props) =>
+      props.$compact ? "repeat(2, minmax(0, 1fr))" : "repeat(2, minmax(0, 1fr))"};
+  }
 
   @media ${(props) => props.theme.breakpoints.sm} {
     display: flex;
@@ -49,17 +90,25 @@ export const GridContainer = styled.section`
     row-gap: 2rem;
   }
 `
+
+export const CardBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+`
+
 export const BlogCard = styled.div`
   position: relative;
   border-radius: 18px;
   overflow: hidden;
-  text-align: center;
+  text-align: ${(props) => (props.$lead ? "left" : "center")};
   width: 100%;
-  max-width: 440px;
+  max-width: ${(props) => (props.$lead || props.$featured ? "100%" : props.$compact ? "100%" : "440px")};
   height: 100%;
   margin: 0 auto;
   display: flex;
-  flex-direction: column;
+  flex-direction: ${(props) => (props.$lead ? "row" : "column")};
   isolation: isolate;
   background: ${props => props.theme.colors.cardSurface};
   border: 1px solid ${props => props.theme.colors.borderSubtle};
@@ -92,12 +141,18 @@ export const BlogCard = styled.div`
     opacity: 1;
   }
 
+  @media ${(props) => props.theme.breakpoints.md} {
+    flex-direction: column;
+    text-align: center;
+    max-width: 100%;
+  }
+
   @media ${(props) => props.theme.breakpoints.sm} {
     max-width: 100%;
   }
 `;
 export const TitleContent = styled.div`
-  text-align: center;
+  text-align: inherit;
   z-index: 20;
   width: 100%;
 `;
@@ -107,9 +162,9 @@ export const HeaderThree = styled.h3`
   font-weight: 700;
   letter-spacing: 0.2px;
   color: ${props => props.theme.colors.cardTitle};
-  padding: ${(props) => props.$title ? '1.6rem 1.8rem 0' : '.5rem 0'};
+  padding: ${(props) => props.$compact ? '1.2rem 1.4rem 0' : props.$title ? '1.6rem 1.8rem 0' : '.5rem 0'};
   margin: 0;
-  font-size: ${(props) => props.$title ? '2.2rem' : '1.8rem'};
+  font-size: ${(props) => props.$compact ? '1.7rem' : props.$title ? '2.2rem' : '1.8rem'};
   line-height: 1.25;
 `;
 
@@ -120,6 +175,18 @@ export const Hr = styled.hr`
   border: 0;
   border-radius: 2px;
   background: ${props => props.theme.colors.accentGradient};
+
+  ${BlogCard}[data-lead="true"] & {
+    margin-left: 1.8rem;
+    margin-right: 0;
+  }
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    ${BlogCard}[data-lead="true"] & {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
 `;
 
 export const Intro = styled.div`
@@ -135,10 +202,10 @@ export const Intro = styled.div`
 
 export const CardInfo = styled.p`
   width: 100%;
-  padding: 1.6rem 2rem 0;
+  padding: ${(props) => (props.$compact ? "1.2rem 1.4rem 0" : "1.6rem 2rem 0")};
   margin: 0;
   color: ${props => props.theme.colors.textMuted};
-  font-size: 1.4rem;
+  font-size: ${(props) => (props.$compact ? "1.25rem" : "1.4rem")};
   line-height: 1.7;
   text-align: left;
 
@@ -153,9 +220,13 @@ export const UtilityList = styled.ul`
   padding: 0 2rem;
   display: flex;
   gap: 1rem;
-  justify-content: center;
+  justify-content: ${(props) => (props.$lead ? "flex-start" : "center")};
   margin: 0 0 2.2rem 0;
   margin-top: auto;
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    justify-content: center;
+  }
 `;
 
 export const ExternalLinks = styled.a`
@@ -192,7 +263,13 @@ export const StackLabel = styled.span`
   font-weight: 600;
   letter-spacing: 3px;
   text-transform: uppercase;
+  text-align: inherit;
   color: ${props => props.theme.colors.textFaint};
+  padding: 0 2rem;
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    padding: 0 1.6rem;
+  }
 `;
 
 export const TagList = styled.ul`
@@ -201,7 +278,12 @@ export const TagList = styled.ul`
   justify-content: center;
   gap: 0.7rem;
   list-style: none;
-  padding: 1.2rem 2rem 1.8rem;
+  padding: ${(props) => (props.$compact ? "1rem 1.4rem 1.4rem" : "1.2rem 2rem 1.8rem")};
+  justify-content: ${(props) => (props.$lead ? "flex-start" : "center")};
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    justify-content: center;
+  }
   margin: 0;
 `
 export const Tag = styled.li`
@@ -303,10 +385,7 @@ export const Badge = styled.span`
 export const PrivateNote = styled.li`
   font-size: 1.3rem;
   font-weight: 500;
-  letter-spacing: 0.5px;
-  padding: 1rem 2rem;
-  border-radius: 999px;
+  letter-spacing: 0.2px;
+  padding: 0.4rem 0 0;
   color: ${props => props.theme.colors.textSubtle};
-  background: ${props => props.theme.colors.chipBg};
-  border: 1px dashed ${props => props.theme.colors.chipBorder};
 `;

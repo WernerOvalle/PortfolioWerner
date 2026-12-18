@@ -32,14 +32,14 @@ const BackgroundAnimation = () => {
             src="/images/profile.webp"
             alt="Profile picture"
             width={420}
-            height={394}
+            height={420}
             // the hero photo is the largest thing above the fold (LCP): fetch it right away
             loading="eager"
             fetchPriority="high"
             style={{
               display: "block",
               width: "100%",
-              height: "auto",
+              height: "100%",
               borderRadius: "20px"
             }}
           />

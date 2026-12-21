@@ -53,6 +53,14 @@ export const certificateCategories = [
     color: "#a855f7",
     items: [
       {
+        title: "Claude Platform 101",
+        description: "Building with the Claude API: model selection, the agent loop, tool use, MCP and context management.",
+        image: "/images/claude-platform-101-certificate.webp",
+        visit: "https://academy.claude.com/verify/c8f4f32306a00162769ae7fe0cbaeec5",
+        featured: true,
+        id: 23,
+      },
+      {
         title: "Claude Code in Action",
         image: "/images/claude-code-action-certificate.webp",
         visit: "https://verify.skilljar.com/c/zzivhd7k6hgy",
@@ -63,7 +71,6 @@ export const certificateCategories = [
         title: "Introduction to Agent Skills",
         image: "/images/introduction-agent-skills-certificate.webp",
         visit: "https://verify.skilljar.com/c/c524fjzst4ki",
-        featured: true,
         id: 18,
       },
     ],

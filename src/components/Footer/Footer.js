@@ -1,6 +1,7 @@
 import React from "react";
 import { AiFillGithub, AiFillLinkedin } from "react-icons/ai";
 import { HiMail } from "react-icons/hi";
+import { SiUdemy } from "react-icons/si";
 import { SocialIcons } from "../Header/HeaderStyles";
 import {
   CompanyContainer,
@@ -55,6 +56,9 @@ const Footer = () => {
           </SocialIcons>
           <SocialIcons href="https://www.linkedin.com/in/werner-ovalle/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
             <AiFillLinkedin size="3rem" />
+          </SocialIcons>
+          <SocialIcons href="https://www.udemy.com/user/werner-ovalle/" target="_blank" rel="noopener noreferrer" aria-label="Udemy">
+            <SiUdemy size="3rem" />
           </SocialIcons>
         </SocialContainer>
       </SocialIconsContainer>

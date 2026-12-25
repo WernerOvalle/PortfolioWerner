@@ -256,7 +256,7 @@ export const projectCategories = [
     items: [
       {
         title: "Party Arcade",
-        description: "Party games you play in the browser. Impostor: everyone gets a secret word except one player, who has to pretend they know it. Snake: up to 8 players on one big screen, using their phones as controllers, and the snakes wrap through the walls. Mímicas: players take turns acting, and an on-device LLM invents new prompts when Chrome has its built-in model.",
+        description: "Browser party games: Impostor, Snake, and Mímicas. Multiplayer, each player on their phone over PeerJS, with an on-device LLM for the acting prompts.",
         image: "/images/party-arcade.webp",
         tags: ["Next.js", "TypeScript", "Tailwind CSS", "PeerJS", "LLM"],
         visitpreview: "",

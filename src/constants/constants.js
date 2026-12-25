@@ -256,9 +256,9 @@ export const projectCategories = [
     items: [
       {
         title: "Party Arcade",
-        description: "Party games you play in the browser. Impostor: everyone gets a secret word except one player, who has to pretend they know it. Snake: up to 8 players on one big screen, using their phones as controllers.",
+        description: "Party games you play in the browser. Impostor: everyone gets a secret word except one player, who has to pretend they know it. Snake: up to 8 players on one big screen, using their phones as controllers, and the snakes wrap through the walls. Mímicas: players take turns acting, and an on-device LLM invents new prompts when Chrome has its built-in model.",
         image: "/images/party-arcade.webp",
-        tags: ["Next.js", "TypeScript", "Tailwind CSS", "PeerJS"],
+        tags: ["Next.js", "TypeScript", "Tailwind CSS", "PeerJS", "LLM"],
         visitpreview: "",
         visit: "https://party-arcade-werner.vercel.app/",
         id: 11,

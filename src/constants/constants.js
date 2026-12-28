@@ -256,7 +256,7 @@ export const projectCategories = [
     items: [
       {
         title: "Party Arcade",
-        description: "Browser party games: Impostor, Snake, and Mímicas. Multiplayer, each player on their phone over PeerJS, with an on-device LLM for the acting prompts.",
+        description: "A collection of browser games: Impostor, Snake, Mímicas, and Pomodoro. It uses an LLM for adaptive challenges and PeerJS for multiplayer.",
         image: "/images/party-arcade.webp",
         tags: ["Next.js", "TypeScript", "Tailwind CSS", "PeerJS", "LLM"],
         visitpreview: "",

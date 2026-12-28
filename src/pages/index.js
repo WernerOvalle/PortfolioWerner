@@ -9,7 +9,7 @@ import { Layout } from '../layout/Layout';
 import { Section } from '../styles/GlobalComponents';
 import { yearsOfExperience } from '../constants/constants';
 
-const SITE_URL = 'https://portfoliowerner.netlify.app';
+const SITE_URL = 'https://wernerovalle.com';
 const TITLE = 'Werner Ovalle — Full-Stack Software Engineer';
 const description = (years) =>
   `Full-stack software engineer with ${years}+ years of experience across .NET, React, Next.js, SQL and Azure, and deep experience building systems for the financial sector.`;

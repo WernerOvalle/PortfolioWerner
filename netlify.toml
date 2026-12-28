@@ -6,6 +6,13 @@
   NODE_VERSION = "22"
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
+# Old Netlify subdomain → custom domain. Listed first so it wins over the SPA fallback.
+[[redirects]]
+  from = "https://portfoliowerner.netlify.app/*"
+  to = "https://wernerovalle.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

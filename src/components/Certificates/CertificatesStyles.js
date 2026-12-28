@@ -408,11 +408,3 @@ export const Dot = styled.button`
   }
 `
 
-export const CardDesc = styled.p`
-  font-size: 1.25rem;
-  color: ${props => props.theme.colors.textMuted};
-  padding: 1.2rem 2rem 0;
-  margin: 0;
-  line-height: 1.7;
-  text-align: left;
-`

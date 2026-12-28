@@ -11,7 +11,6 @@ import {
   UtilityList,
   Img,
   ImgWrapper,
-  CardDesc,
   CardTag,
   FilterBar,
   FilterChip,
@@ -109,7 +108,6 @@ const Certificates = () => {
                     <HeaderThree $title>{p.title}</HeaderThree>
                     <Hr />
                   </TitleContent>
-                  {p.description && <CardDesc>{p.description}</CardDesc>}
                   <UtilityList>
                     {p.visit && p.visit.trim() !== '' && (
                       <motion.div

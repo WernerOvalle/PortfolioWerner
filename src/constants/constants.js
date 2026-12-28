@@ -27,14 +27,12 @@ export const certificateCategories = [
       },
       {
         title: "Master's Thesis — Electronic Banking",
-        description: "Thesis completed for the Master's Degree in Computer Science with an emphasis on Electronic Banking & Communications.",
         image: "/images/master-thesis-informatics-banking.webp",
         visit: "https://drive.google.com/file/d/1-wR6KmFYW7q6SCI7qMMnvIbNhSWhtqri/view",
         id: 19,
       },
       {
         title: "Bachelor's Thesis — Systems Engineering",
-        description: "Thesis completed for the Bachelor's Degree in Information Systems Engineering & Computer Science.",
         image: "/images/bachelor-thesis-systems-engineering.webp",
         visit: "https://drive.google.com/file/d/1_UHBSDxC54dHOFzt0aghxkL4SpeJGyJh/view",
         id: 20,
@@ -54,7 +52,6 @@ export const certificateCategories = [
     items: [
       {
         title: "Claude Platform 101",
-        description: "Building with the Claude API: model selection, the agent loop, tool use, MCP and context management.",
         image: "/images/claude-platform-101-certificate.webp",
         visit: "https://academy.claude.com/verify/c8f4f32306a00162769ae7fe0cbaeec5",
         featured: true,
@@ -81,10 +78,9 @@ export const certificateCategories = [
     color: "#0078d4",
     items: [
       {
-        title: "Develop AI Cloud Solutions on Azure (AI-200T00) — Microsoft",
+        title: "Develop AI Cloud Solutions on Azure (AI-200T00) — Microsoft Official Course",
         image: "/images/microsoft-ai200-azure-ai-cloud-certificate.webp",
         visit: "https://learn.microsoft.com/api/achievements/share/en-us/WernerOvalle-5426/3Z9BTSTH?sharingId=1AB1E00336B5B3FE",
-        description: "Microsoft Official Course (2026): containerized apps (App Service, Container Apps, AKS), data services for AI (Cosmos DB), serverless and event-driven integration (Azure Functions), and security and monitoring on Azure.",
         featured: true,
         id: 17,
       },
